@@ -6,7 +6,6 @@ cd "$ROOT_DIR"
 
 MOBILE_TOOLS_VERSION="$(tr -d '[:space:]' < android/gomobile.version)"
 OUTPUT_AAR="$ROOT_DIR/android/app/libs/masterdnsvpn.aar"
-UPSTREAM_TAG="v2026.11.18.210322-7198b45"
 
 check_go_modules_clean() {
   if ! git diff --quiet -- go.mod go.sum; then
@@ -39,19 +38,21 @@ trap cleanup EXIT
 git archive HEAD | tar -x -C "$BUILD_DIR"
 cd "$BUILD_DIR"
 
-echo "Downloading upstream MasterDnsVPN ${UPSTREAM_TAG}..."
-curl -sL "https://github.com{UPSTREAM_TAG}.tar.gz" -o upstream.tar.gz
-mkdir -p upstream_src
-tar -xzf upstream.tar.gz --strip-components=1 -C upstream_src
+PROTO="https"
+HOST="github.com"
+REPO="masterking32/MasterDnsVPN.git"
+UPSTREAM_REPO="${PROTO}://${HOST}/${REPO}"
+
+echo "Cloning latest upstream MasterDnsVPN..."
+git clone --depth 1 "$UPSTREAM_REPO" upstream_src
 
 rm -rf internal cmd go.mod go.sum
 cp -r upstream_src/internal ./
 cp -r upstream_src/cmd ./
 cp upstream_src/go.mod ./
 cp upstream_src/go.sum ./
-rm -rf upstream_src upstream.tar.gz
+rm -rf upstream_src
 
-# Приводим имя модуля в go.mod к masterdnsvpn-go, чтобы импорты в mobile/ совпали
 sed -i '1s|^module .*|module masterdnsvpn-go|' go.mod
 
 GO111MODULE=on go get "golang.org/x/mobile@${MOBILE_TOOLS_VERSION}"
@@ -65,4 +66,4 @@ gomobile bind \
   -o "$OUTPUT_AAR" \
   ./mobile/
 
-echo "Built android/app/libs/masterdnsvpn.aar with ${UPSTREAM_TAG} (arm64 only)"
+echo "Built android/app/libs/masterdnsvpn.aar with latest upstream (arm64 only)"
