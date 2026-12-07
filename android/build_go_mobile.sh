@@ -55,8 +55,8 @@ rm -rf upstream_src
 
 sed -i '1s|^module .*|module masterdnsvpn-go|' go.mod
 
-GO111MODULE=on go get "golang.org/x/mobile@${MOBILE_TOOLS_VERSION}"
 GO111MODULE=on go mod tidy
+GO111MODULE=on go get "golang.org/x/mobile/bind@${MOBILE_TOOLS_VERSION}"
 GO111MODULE=on go mod download
 
 gomobile bind \
