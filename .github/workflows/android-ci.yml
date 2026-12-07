@@ -53,6 +53,7 @@ jobs:
       - name: Build Release APK
         working-directory: android
         env:
+          ANDROID_SIGNING_ENABLED: "true"
           ANDROID_KEYSTORE_PATH: app/release.keystore
           ANDROID_KEYSTORE_PASSWORD: android123
           ANDROID_KEY_ALIAS: mdv_key
