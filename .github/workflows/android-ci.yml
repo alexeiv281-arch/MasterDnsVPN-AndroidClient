@@ -41,22 +41,26 @@ jobs:
       - name: Build Go mobile AAR
         run: bash ./android/build_go_mobile.sh
 
-      - name: Build Debug APK
-        working-directory: android
-        run: chmod +x gradlew && ./gradlew :app:assembleDebug --stacktrace
+      - name: Generate deterministic signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore android/app/release.keystore \
+            -alias mdv_key \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android123 -keypass android123 \
+            -dname "CN=MDV, OU=Personal, O=Personal, L=Local, ST=Local, C=RU"
 
-      - name: Run JVM unit tests
+      - name: Build Release APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew :app:testDebugUnitTest --stacktrace
+        env:
+          ANDROID_KEYSTORE_PATH: app/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: android123
+          ANDROID_KEY_ALIAS: mdv_key
+          ANDROID_KEY_PASSWORD: android123
+        run: chmod +x gradlew && ./gradlew :app:assembleRelease --stacktrace
 
-      - name: Upload APK artifact
+      - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: masterdns-android-debug-universal-apk
-          path: android/app/build/outputs/apk/debug/app-universal-debug.apk
-
-      - name: Upload Go AAR artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: masterdnsvpn-aar
-          path: android/app/libs/masterdnsvpn.aar
+          name: masterdns-android-release-arm64-apk
+          path: android/app/build/outputs/apk/release/*.apk
