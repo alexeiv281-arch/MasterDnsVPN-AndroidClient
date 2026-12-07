@@ -46,17 +46,12 @@ UPSTREAM_REPO="${PROTO}://${HOST}/${REPO}"
 echo "Cloning latest upstream MasterDnsVPN..."
 git clone --depth 1 "$UPSTREAM_REPO" upstream_src
 
-rm -rf internal cmd go.mod go.sum
+rm -rf internal cmd
 cp -r upstream_src/internal ./
 cp -r upstream_src/cmd ./
-cp upstream_src/go.mod ./
-cp upstream_src/go.sum ./
 rm -rf upstream_src
 
-sed -i '1s|^module .*|module masterdnsvpn-go|' go.mod
-
-GO111MODULE=on go mod tidy
-GO111MODULE=on go get "golang.org/x/mobile/bind@${MOBILE_TOOLS_VERSION}"
+GO111MODULE=on go get "golang.org/x/mobile@${MOBILE_TOOLS_VERSION}"
 GO111MODULE=on go mod download
 
 gomobile bind \
