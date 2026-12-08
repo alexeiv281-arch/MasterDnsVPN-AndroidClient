@@ -299,7 +299,7 @@ private fun HomeTab(profile: ProfileEntity?) {
             )
         }
     }
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = "Ядро MasterDnsVPN: ${context.getString(R.string.core_build_info)}",
