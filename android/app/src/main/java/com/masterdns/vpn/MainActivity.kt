@@ -23,6 +23,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -221,8 +223,8 @@ private fun HomeTab(profile: ProfileEntity?) {
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(110.dp),
-            shape = RoundedCornerShape(24.dp),
+                .height(64.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = when {
                     isConnected -> Color(0xFF2E7D32)
@@ -231,9 +233,15 @@ private fun HomeTab(profile: ProfileEntity?) {
                 }
             )
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(text = "⏻", fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PowerSettingsNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp)
+                )
                 Text(
                     text = when {
                         isConnected -> "ПОДКЛЮЧЕНО"
@@ -288,6 +296,13 @@ private fun HomeTab(profile: ProfileEntity?) {
             )
         }
     }
+        Spacer(modifier = Modifier.weight(1f))
+
+        Text(
+            text = "Ядро MasterDnsVPN: ${context.getString(R.string.core_build_info)}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.secondary
+        )
 }
 @Composable
 private fun SpeedCard(title: String, speed: String, total: String, modifier: Modifier = Modifier) {
