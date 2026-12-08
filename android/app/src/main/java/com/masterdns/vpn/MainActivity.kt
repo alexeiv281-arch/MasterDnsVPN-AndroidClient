@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -232,19 +230,9 @@ private fun HomeTab(profile: ProfileEntity?) {
                     else -> MaterialTheme.colorScheme.primary
                 }
             )
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(14.dp)
-                        .background(
-                            color = if (isConnected) Color(0xFFA5D6A7) else Color.White,
-                            shape = CircleShape
-                        )
-                )
+        )         
+            {
+               
                 Text(
                     text = when {
                         isConnected -> "ПОДКЛЮЧЕНО"
@@ -255,8 +243,7 @@ private fun HomeTab(profile: ProfileEntity?) {
                     fontWeight = FontWeight.Bold
                 )
             }
-        }
-
+        
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp)
