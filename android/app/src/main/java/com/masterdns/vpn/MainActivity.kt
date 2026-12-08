@@ -371,7 +371,7 @@ private fun ConfigTab(profile: ProfileEntity?, onSave: (ProfileEntity) -> Unit) 
 
         HelpRow(
             helpTitle = "NS-домен",
-            helpText = "Ваш делегированный субдомен без https:// и слешей.\nНапример: https://example.com",
+            helpText = "Ваш делегированный субдомен.",
             onShowHelp = { t, m -> helpDialog = t to m }
         ) {
             OutlinedTextField(
