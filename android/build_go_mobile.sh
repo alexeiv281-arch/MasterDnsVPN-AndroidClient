@@ -49,6 +49,15 @@ git clone --depth 1 "$UPSTREAM_REPO" upstream_src
 rm -rf internal cmd
 cp -r upstream_src/internal ./
 cp -r upstream_src/cmd ./
+CORE_INFO=$(git -C upstream_src log -1 --format="%cd (%h)" --date=short)
+mkdir -p "$ROOT_DIR/android/app/src/main/res/values"
+cat > "$ROOT_DIR/android/app/src/main/res/values/core_version.xml" <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_build_info">${CORE_INFO}</string>
+</resources>
+EOF
+
 rm -rf upstream_src
 
 GO111MODULE=on go get "golang.org/x/mobile@${MOBILE_TOOLS_VERSION}"
