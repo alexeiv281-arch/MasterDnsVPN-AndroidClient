@@ -41,14 +41,8 @@ jobs:
       - name: Build Go mobile AAR
         run: bash ./android/build_go_mobile.sh
 
-      - name: Generate deterministic signing keystore
-        run: |
-          keytool -genkeypair -v \
-            -keystore android/app/release.keystore \
-            -alias mdv_key \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass android123 -keypass android123 \
-            -dname "CN=MDV, OU=Personal, O=Personal, L=Local, ST=Local, C=RU"
+      - name: Decode signing keystore
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
 
       - name: Build Release APK
         working-directory: android
@@ -64,4 +58,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: masterdns-android-release-arm64-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: android/app/build/outputs/apk/release/app-arm64-v8a-release.apk
