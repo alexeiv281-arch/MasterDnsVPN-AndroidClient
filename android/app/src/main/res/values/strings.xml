@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">MDV-HN Edition</string>
+    <string name="app_name" translatable="false">MasterDnsVPN</string>
     <string name="home_brand_short" translatable="false">MDV-HN</string>
     <string name="info_app_name_title" translatable="false">MasterDnsVPN</string>
     <string name="info_main_github" translatable="false">Main GitHub</string>
